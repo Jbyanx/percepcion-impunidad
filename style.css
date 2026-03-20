@@ -1,0 +1,132 @@
+:root {
+    --primary-bg: #f4f7f6;
+    --panel-bg: #ffffff;
+    --text-main: #2c3e50;
+    --border-color: #e0e6ed;
+    --danger-red: #e74c3c;
+    --success-green: #2ecc71;
+    --accent-blue: #3498db;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+}
+
+header h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    color: var(--text-main);
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.panel {
+    background-color: var(--panel-bg);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+.control-group { margin-bottom: 25px; }
+
+.control-group h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--primary-bg);
+    padding-bottom: 5px;
+}
+
+.slider-container { margin-bottom: 20px; }
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input[type=range] {
+    width: 100%;
+    cursor: pointer;
+}
+
+.kpi-container {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #fdfbfb;
+    border-radius: 8px;
+    border: 1px dashed #bdc3c7;
+}
+
+.kpi-value {
+    font-size: 3.5rem;
+    font-weight: bold;
+    line-height: 1;
+    margin: 10px 0;
+    transition: color 0.3s ease;
+}
+
+.kpi-label { font-size: 1.1rem; color: #7f8c8d; font-weight: bold;}
+.kpi-subtext { font-size: 0.85rem; color: #95a5a6; }
+
+.chart-container {
+    position: relative;
+    height: 400px;
+    width: 100%;
+}
+
+/* --- Estilos anteriores se mantienen igual, solo añade esto al final --- */
+
+/* Diccionario de Variables */
+.dictionary-container {
+    max-width: 1400px;
+    margin: 30px auto;
+    background-color: var(--panel-bg);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+.dictionary-container h2 {
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-bg);
+    padding-bottom: 10px;
+}
+
+.dictionary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.dict-card {
+    background-color: var(--primary-bg);
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border-left: 4px solid var(--accent-blue);
+}
+
+.dict-card strong {
+    color: var(--text-main);
+    display: block;
+    margin-bottom: 5px;
+}
