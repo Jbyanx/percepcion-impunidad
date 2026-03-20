@@ -4,287 +4,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard: El Costo de la Impunidad</title>
+    <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        /* Estilos base para un diseño limpio e institucional */
-        :root {
-            --primary-bg: #f4f7f6;
-            --panel-bg: #ffffff;
-            --text-main: #2c3e50;
-            --border-color: #e0e6ed;
-            --accent-blue: #3498db;
-            --danger-red: #e74c3c;
-            --success-green: #2ecc71;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--primary-bg);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 1.8rem;
-        }
-
-        /* Sistema de Grid para la distribución de paneles */
-        .dashboard-container {
-            display: grid;
-            grid-template-columns: 350px 1fr;
-            gap: 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .panel {
-            background-color: var(--panel-bg);
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border-color);
-        }
-
-        /* Estilos de los controles (Sliders) */
-        .control-group {
-            margin-bottom: 25px;
-        }
-
-        .control-group h3 {
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            border-bottom: 2px solid var(--primary-bg);
-            padding-bottom: 5px;
-        }
-
-        .slider-container {
-            margin-bottom: 15px;
-        }
-
-        .slider-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        input[type=range] {
-            width: 100%;
-            cursor: pointer;
-        }
-
-        /* Indicador Principal (KPI) */
-        .kpi-container {
-            text-align: center;
-            margin-bottom: 20px;
-            padding: 20px;
-            background-color: #fdfbfb;
-            border-radius: 8px;
-            border: 1px dashed #bdc3c7;
-        }
-
-        .kpi-value {
-            font-size: 3.5rem;
-            font-weight: bold;
-            color: var(--danger-red);
-            line-height: 1;
-            margin: 10px 0;
-        }
-
-        .kpi-label {
-            font-size: 1.1rem;
-            color: #7f8c8d;
-        }
-    </style>
 </head>
 <body>
 
-    <h1>Simulador Sistémico: Deterioro de la Cultura Ciudadana en Santa Marta</h1>
+    <header>
+        <h1>Simulador Sistémico: Deterioro de la Cultura Ciudadana en Santa Marta</h1>
+    </header>
 
     <div class="dashboard-container">
-        
         <div class="panel controls">
             
             <div class="control-group">
                 <h3>Control Institucional</h3>
-                
                 <div class="slider-container">
-                    <div class="slider-header">
-                        <label title="V3: Relación de policías/agentes por 100k hab.">Densidad Supervisión (V3)</label>
-                        <span id="val_v3">50%</span>
-                    </div>
+                    <div class="slider-header"><label>Densidad Supervisión (V3)</label><span id="val_v3">50%</span></div>
                     <input type="range" id="v3" min="0" max="100" value="50">
                 </div>
-
                 <div class="slider-container">
-                    <div class="slider-header">
-                        <label title="V1: % de infracciones con multa pagada">Sanciones Efectivas (V1)</label>
-                        <span id="val_v1">50%</span>
-                    </div>
+                    <div class="slider-header"><label>Sanciones Efectivas (V1)</label><span id="val_v1">50%</span></div>
                     <input type="range" id="v1" min="0" max="100" value="50">
+                </div>
+                <div class="slider-container">
+                    <div class="slider-header"><label>Lentitud de Respuesta (V4)</label><span id="val_v4">70%</span></div>
+                    <input type="range" id="v4" min="0" max="100" value="70">
                 </div>
             </div>
 
             <div class="control-group">
                 <h3>Educación y Cultura</h3>
                 <div class="slider-container">
-                    <div class="slider-header">
-                        <label title="V7: Presupuesto ejecutado en pedagogía">Inversión Cultura (V7)</label>
-                        <span id="val_v7">50%</span>
-                    </div>
+                    <div class="slider-header"><label>Inversión Cultura (V7)</label><span id="val_v7">50%</span></div>
                     <input type="range" id="v7" min="0" max="100" value="50">
+                </div>
+                <div class="slider-container">
+                    <div class="slider-header"><label>Deserción Escolar (V9)</label><span id="val_v9">40%</span></div>
+                    <input type="range" id="v9" min="0" max="100" value="40">
                 </div>
             </div>
 
             <div class="control-group">
                 <h3>Comportamiento Social</h3>
                 <div class="slider-container">
-                    <div class="slider-header">
-                        <label title="V14: Creencia de que infringir la ley no genera castigo">Percepción Impunidad (V14)</label>
-                        <span id="val_v14">80%</span>
-                    </div>
+                    <div class="slider-header"><label>Percepción Impunidad (V14)</label><span id="val_v14">80%</span></div>
                     <input type="range" id="v14" min="0" max="100" value="80">
+                </div>
+                <div class="slider-container">
+                    <div class="slider-header"><label>Ocupación Esp. Público (V13)</label><span id="val_v13">60%</span></div>
+                    <input type="range" id="v13" min="0" max="100" value="60">
                 </div>
             </div>
 
         </div>
 
         <div class="panel results">
-            
             <div class="kpi-container">
-                <div class="kpi-label">Proyección del Índice de Conductas Indebidas (Año 2040)</div>
-                <div class="kpi-value" id="kpi_display">+0.0%</div>
-                <div style="font-size: 0.85rem; color: #95a5a6;">Respecto a la línea base actual (V11)</div>
+                <div class="kpi-label">Proyección del Deterioro (Año 2040)</div>
+                <div class="kpi-value" id="kpi_display">Calculando...</div>
+                <div class="kpi-subtext">Respecto a la línea base de Conductas Indebidas (V11)</div>
             </div>
-
-            <canvas id="simulationChart" height="120"></canvas>
-
+            <div class="chart-container">
+                <canvas id="simulationChart"></canvas>
+            </div>
         </div>
-
     </div>
 
-    <script>
-        // 1. Obtener referencias del DOM
-        const sliders = {
-            v3: document.getElementById('v3'),
-            v1: document.getElementById('v1'),
-            v7: document.getElementById('v7'),
-            v14: document.getElementById('v14')
-        };
-        const kpiDisplay = document.getElementById('kpi_display');
+    <div class="dictionary-container">
+        <h2>Diccionario de Variables del Modelo</h2>
+        <div class="dictionary-grid">
+            <div class="dict-card"><strong>V1 - Tasa de Sanciones Efectivas:</strong> Porcentaje de infracciones (tránsito/policía) que terminan en multa pagada.</div>
+            <div class="dict-card"><strong>V3 - Densidad de Supervisión:</strong> Relación de policías/agentes de tránsito por cada 100.000 habitantes en Santa Marta.</div>
+            <div class="dict-card"><strong>V4 - Tiempo de Respuesta:</strong> Tiempo promedio de atención a denuncias ciudadanas por alteraciones al orden público.</div>
+            <div class="dict-card"><strong>V7 - Inversión en Cultura:</strong> Presupuesto distrital ejecutado específicamente en campañas de pedagogía ciudadana.</div>
+            <div class="dict-card"><strong>V9 - Deserción Escolar:</strong> Porcentaje de jóvenes desescolarizados, aumentando la vulnerabilidad a la informalidad.</div>
+            <div class="dict-card"><strong>V13 - Ocupación Espacio Público:</strong> Metros cuadrados de aceras y zonas peatonales invadidas por comercio informal o vehículos.</div>
+            <div class="dict-card"><strong>V14 - Percepción Impunidad:</strong> Grado en que la población cree que infringir la ley en Santa Marta no genera castigo.</div>
+        </div>
+    </div>
 
-        // Configuración de años para la simulación
-        const startYear = 2024;
-        const endYear = 2040;
-        const years = Array.from({length: endYear - startYear + 1}, (_, i) => startYear + i);
-
-        // 2. Función Matemática de Simulación
-        // Aquí defines las proporciones y "pesos" que tu profesor pidió estimar.
-        function runSimulation() {
-            const v3_val = parseInt(sliders.v3.value);
-            const v1_val = parseInt(sliders.v1.value);
-            const v7_val = parseInt(sliders.v7.value);
-            const v14_val = parseInt(sliders.v14.value);
-
-            // Actualizar etiquetas de texto de los sliders
-            document.getElementById('val_v3').innerText = v3_val + '%';
-            document.getElementById('val_v1').innerText = v1_val + '%';
-            document.getElementById('val_v7').innerText = v7_val + '%';
-            document.getElementById('val_v14').innerText = v14_val + '%';
-
-            let dataPoints = [];
-            let currentImproperConduct = 100; // Índice base en el año actual (100 puntos)
-
-            for (let i = 0; i < years.length; i++) {
-                dataPoints.push(currentImproperConduct);
-
-                // Ecuación de dinámica de sistemas (Simplificada):
-                // La impunidad aumenta las malas conductas. El control y la cultura las reducen.
-                // Ajustamos las escalas para que la curva tenga sentido a lo largo de los años.
-                let impunidadImpact = (v14_val - 50) * 0.08; 
-                let supervisionImpact = (v3_val - 50) * 0.03;
-                let sancionImpact = (v1_val - 50) * 0.04;
-                let culturaImpact = (v7_val - 50) * 0.05;
-
-                // Tasa de cambio neta anual
-                let netChange = impunidadImpact - supervisionImpact - sancionImpact - culturaImpact;
-                
-                currentImproperConduct += netChange;
-                
-                // Evitar que el índice sea negativo
-                if(currentImproperConduct < 0) currentImproperConduct = 0; 
-            }
-
-            return dataPoints;
-        }
-
-        // 3. Inicialización de Chart.js
-        const ctx = document.getElementById('simulationChart').getContext('2d');
-        const simulationChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: years,
-                datasets: [{
-                    label: 'Índice de Conductas Indebidas (V11)',
-                    data: runSimulation(),
-                    borderColor: '#e74c3c',
-                    backgroundColor: 'rgba(231, 76, 60, 0.1)',
-                    borderWidth: 3,
-                    fill: true,
-                    tension: 0.4 // Hace la línea curva y suave
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: { position: 'top' }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        title: { display: true, text: 'Nivel de Deterioro' }
-                    },
-                    x: {
-                        title: { display: true, text: 'Años' }
-                    }
-                }
-            }
-        });
-
-        // 4. Lógica de actualización en tiempo real
-        function updateDashboard() {
-            const newData = runSimulation();
-            
-            // Actualizar gráfico
-            simulationChart.data.datasets[0].data = newData;
-            simulationChart.update();
-
-            // Actualizar KPI Principal (comparando el valor final vs el inicial)
-            const finalValue = newData[newData.length - 1];
-            const percentChange = ((finalValue - 100) / 100) * 100;
-            
-            // Dar formato al KPI (+ o - y color)
-            if (percentChange > 0) {
-                kpiDisplay.innerText = `+${percentChange.toFixed(1)}%`;
-                kpiDisplay.style.color = 'var(--danger-red)'; // Rojo = Empeoró
-            } else {
-                kpiDisplay.innerText = `${percentChange.toFixed(1)}%`;
-                kpiDisplay.style.color = 'var(--success-green)'; // Verde = Mejoró
-            }
-        }
-
-        // 5. Escuchar cambios en los sliders
-        Object.values(sliders).forEach(slider => {
-            slider.addEventListener('input', updateDashboard);
-        });
-
-        // Llamada inicial para setear el KPI al cargar la página
-        updateDashboard();
-
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>
