@@ -3,86 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard: El Costo de la Impunidad</title>
+    <title>Simulador: Cultura Ciudadana – Santa Marta</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-    <header>
-        <h1>Simulador Sistémico: Deterioro de la Cultura Ciudadana en Santa Marta</h1>
-    </header>
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+    <div class="topbar-brand">
+        <span class="brand-box">SC</span>
+        <span class="brand-title">SIM-CIUDADANO</span>
+    </div>
+    <nav class="topbar-nav">
+        <span class="nav-item">🌐 Español</span>
+        <span class="nav-item">Simulación ▾</span>
+        <span class="nav-item">Gráficos ▾</span>
+        <span class="nav-item">Ayuda ▾</span>
+    </nav>
+    <div class="topbar-actions">
+        <button class="btn-reset" id="btn_reset">↺ Restablecer</button>
+        <button class="btn-share">⬆ Compartir escenario</button>
+    </div>
+</header>
 
-    <div class="dashboard-container">
-        <div class="panel controls">
-            
-            <div class="control-group">
-                <h3>Control Institucional</h3>
-                <div class="slider-container">
-                    <div class="slider-header"><label>Densidad Supervisión (V3)</label><span id="val_v3">50%</span></div>
-                    <input type="range" id="v3" min="0" max="100" value="50">
-                </div>
-                <div class="slider-container">
-                    <div class="slider-header"><label>Sanciones Efectivas (V1)</label><span id="val_v1">50%</span></div>
-                    <input type="range" id="v1" min="0" max="100" value="50">
-                </div>
-                <div class="slider-container">
-                    <div class="slider-header"><label>Lentitud de Respuesta (V4)</label><span id="val_v4">70%</span></div>
-                    <input type="range" id="v4" min="0" max="100" value="70">
-                </div>
-            </div>
+<!-- ══ FILA SUPERIOR: 2 gráficos + KPI ══ -->
+<div class="charts-row">
 
-            <div class="control-group">
-                <h3>Educación y Cultura</h3>
-                <div class="slider-container">
-                    <div class="slider-header"><label>Inversión Cultura (V7)</label><span id="val_v7">50%</span></div>
-                    <input type="range" id="v7" min="0" max="100" value="50">
-                </div>
-                <div class="slider-container">
-                    <div class="slider-header"><label>Deserción Escolar (V9)</label><span id="val_v9">40%</span></div>
-                    <input type="range" id="v9" min="0" max="100" value="40">
-                </div>
-            </div>
-
-            <div class="control-group">
-                <h3>Comportamiento Social</h3>
-                <div class="slider-container">
-                    <div class="slider-header"><label>Percepción Impunidad (V14)</label><span id="val_v14">80%</span></div>
-                    <input type="range" id="v14" min="0" max="100" value="80">
-                </div>
-                <div class="slider-container">
-                    <div class="slider-header"><label>Ocupación Esp. Público (V13)</label><span id="val_v13">60%</span></div>
-                    <input type="range" id="v13" min="0" max="100" value="60">
-                </div>
-            </div>
-
+    <div class="chart-panel">
+        <div class="chart-panel-title">▶ Conductas Indebidas Observadas (V3) — casos/mes · base 2024=100</div>
+        <div class="chart-wrap"><canvas id="chartV3"></canvas></div>
+        <div class="chart-legend">
+            <span class="leg-btn active">LÍNEA DE BASE</span>
+            <span class="leg-btn active-cyan">ESCENARIO ACTUAL</span>
         </div>
+    </div>
 
-        <div class="panel results">
-            <div class="kpi-container">
-                <div class="kpi-label">Proyección del Deterioro (Año 2040)</div>
-                <div class="kpi-value" id="kpi_display">Calculando...</div>
-                <div class="kpi-subtext">Respecto a la línea base de Conductas Indebidas (V11)</div>
+    <div class="chart-panel">
+        <div class="chart-panel-title">▶ Cultura Ciudadana (V1) e Índice de Cumplimiento (V8) — %</div>
+        <div class="chart-wrap"><canvas id="chartV1V8"></canvas></div>
+        <div class="chart-legend">
+            <span class="leg-chip green">V1 Cultura</span>
+            <span class="leg-chip blue">V8 Cumplimiento</span>
+            <span class="leg-chip gray">Línea base</span>
+        </div>
+    </div>
+
+    <div class="kpi-panel">
+        <div class="kpi-big" id="kpi_delta">+0.0%</div>
+        <div class="kpi-big-sub" id="kpi_sub">conductas indebidas</div>
+        <div class="kpi-divider"></div>
+        <div class="kpi-label">Variación proyectada<br>al año 2040</div>
+        <div class="kpi-row-small">
+            <div class="kpi-sm">
+                <div class="kpi-sm-val green" id="kpi_cultura">–</div>
+                <div class="kpi-sm-lbl">Cultura cívica<br>(índice V1)</div>
             </div>
-            <div class="chart-container">
-                <canvas id="simulationChart"></canvas>
+            <div class="kpi-sm">
+                <div class="kpi-sm-val blue" id="kpi_cumpl">–</div>
+                <div class="kpi-sm-lbl">Cumplimiento<br>normas (V8)</div>
+            </div>
+        </div>
+        <div class="scenario-badge" id="scenario_badge">Calculando…</div>
+    </div>
+
+</div>
+
+<!-- ══ FILA INFERIOR: SLIDERS ══ -->
+<div class="sliders-section">
+
+    <!-- PANEL 1 -->
+    <div class="sl-panel">
+        <div class="sl-panel-title bad-title">Factores de Riesgo</div>
+        <div class="sl-pair">
+            <div class="sl-cell">
+                <div class="sl-label">Percepción de Impunidad <span class="sl-code">V2</span></div>
+                <input type="range" id="v2" min="0" max="100" value="75" class="sl-track bad-track">
+                <div class="sl-status bad-status" id="st_v2">alta</div>
+            </div>
+            <div class="sl-cell">
+                <div class="sl-label">Efecto Vecindario <span class="sl-code">V10</span></div>
+                <input type="range" id="v10" min="0" max="100" value="60" class="sl-track bad-track">
+                <div class="sl-status bad-status" id="st_v10">moderado</div>
             </div>
         </div>
     </div>
 
-    <div class="dictionary-container">
-        <h2>Diccionario de Variables del Modelo</h2>
-        <div class="dictionary-grid">
-            <div class="dict-card"><strong>V1 - Tasa de Sanciones Efectivas:</strong> Porcentaje de infracciones (tránsito/policía) que terminan en multa pagada.</div>
-            <div class="dict-card"><strong>V3 - Densidad de Supervisión:</strong> Relación de policías/agentes de tránsito por cada 100.000 habitantes en Santa Marta.</div>
-            <div class="dict-card"><strong>V4 - Tiempo de Respuesta:</strong> Tiempo promedio de atención a denuncias ciudadanas por alteraciones al orden público.</div>
-            <div class="dict-card"><strong>V7 - Inversión en Cultura:</strong> Presupuesto distrital ejecutado específicamente en campañas de pedagogía ciudadana.</div>
-            <div class="dict-card"><strong>V9 - Deserción Escolar:</strong> Porcentaje de jóvenes desescolarizados, aumentando la vulnerabilidad a la informalidad.</div>
-            <div class="dict-card"><strong>V13 - Ocupación Espacio Público:</strong> Metros cuadrados de aceras y zonas peatonales invadidas por comercio informal o vehículos.</div>
-            <div class="dict-card"><strong>V14 - Percepción Impunidad:</strong> Grado en que la población cree que infringir la ley en Santa Marta no genera castigo.</div>
+    <!-- PANEL 2 -->
+    <div class="sl-panel">
+        <div class="sl-panel-title">Control Institucional</div>
+        <div class="sl-pair">
+            <div class="sl-cell">
+                <div class="sl-label">Sanciones Aplicadas <span class="sl-code">V4</span></div>
+                <input type="range" id="v4" min="0" max="100" value="30" class="sl-track good-track">
+                <div class="sl-status" id="st_v4">bajo</div>
+            </div>
+            <div class="sl-cell">
+                <div class="sl-label">Supervisión y Control <span class="sl-code">V5</span></div>
+                <input type="range" id="v5" min="0" max="100" value="35" class="sl-track good-track">
+                <div class="sl-status" id="st_v5">bajo</div>
+            </div>
+        </div>
+        <div class="sl-pair">
+            <div class="sl-cell">
+                <div class="sl-label">Confianza Institucional <span class="sl-code">V6</span></div>
+                <input type="range" id="v6" min="0" max="100" value="25" class="sl-track good-track">
+                <div class="sl-status" id="st_v6">muy bajo</div>
+            </div>
+            <div class="sl-cell"></div>
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <!-- PANEL 3 -->
+    <div class="sl-panel">
+        <div class="sl-panel-title">Cultura y Participación</div>
+        <div class="sl-pair">
+            <div class="sl-cell">
+                <div class="sl-label">Educación Ciudadana <span class="sl-code">V7</span></div>
+                <input type="range" id="v7" min="0" max="100" value="40" class="sl-track good-track">
+                <div class="sl-status" id="st_v7">status quo</div>
+            </div>
+            <div class="sl-cell">
+                <div class="sl-label">Participación Ciudadana <span class="sl-code">V9</span></div>
+                <input type="range" id="v9" min="0" max="100" value="30" class="sl-track good-track">
+                <div class="sl-status" id="st_v9">bajo</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ══ DICCIONARIO ══ -->
+<div class="dict-section">
+    <div class="dict-toggle" onclick="toggleDict()" id="dict_toggle">▶ Diccionario de Variables del Modelo</div>
+    <div class="dict-body-wrap" id="dict_wrap">
+        <div class="dict-grid">
+            <div class="dict-card bad-card"><span class="dc-num">V2</span><strong>Percepción de Impunidad</strong><p>% de ciudadanos que creen que infringir no tiene consecuencias. Principal motor del deterioro: retroalimenta el efecto vecindario.</p><em>Índice 0–1 · Factor de riesgo</em></div>
+            <div class="dict-card bad-card"><span class="dc-num">V10</span><strong>Efecto Vecindario</strong><p>Normalización social de conductas indebidas por imitación. Bucle reforzador: más infracciones visibles → más ciudadanos las adoptan como aceptables.</p><em>Índice 0–1 · Bucle amplificador</em></div>
+            <div class="dict-card"><span class="dc-num good-num">V4</span><strong>Sanciones Aplicadas</strong><p>Multas y comparendos efectivamente ejecutados por mes / 100.000 hab. Solo las sanciones completadas reducen la impunidad percibida.</p><em>Sanciones/mes · Factor protector</em></div>
+            <div class="dict-card"><span class="dc-num good-num">V5</span><strong>Supervisión y Control</strong><p>Cobertura territorial real de agentes. No solo el número de funcionarios, sino su presencia efectiva en zonas y horarios críticos.</p><em>Índice 0–1 · Factor protector</em></div>
+            <div class="dict-card"><span class="dc-num good-num">V6</span><strong>Confianza Institucional</strong><p>Legitimidad percibida del Distrito. Sin confianza, las campañas educativas no generan adherencia y la participación ciudadana colapsa.</p><em>Índice 0–1 · Variable mediadora</em></div>
+            <div class="dict-card"><span class="dc-num good-num">V7</span><strong>Educación Ciudadana</strong><p>Horas de pedagogía cívica y talleres comunitarios. Efecto de largo plazo: construye bases normativas que sostienen el control institucional.</p><em>Horas/campañas por mes · Factor estructural</em></div>
+            <div class="dict-card"><span class="dc-num good-num">V9</span><strong>Participación Ciudadana</strong><p>% activo en veedurías, denuncias, juntas comunales. Multiplica el efecto de sanciones y supervisión; cuando cae, deja el control solo en el Estado.</p><em>% de participación · Factor multiplicador</em></div>
+            <div class="dict-card result-card"><span class="dc-num result-num">V1</span><strong>Cultura Ciudadana</strong><p>Índice de respeto espontáneo a normas de convivencia y espacio público. Variable resultado central del sistema.</p><em>Índice 0–1 · Variable resultado</em></div>
+            <div class="dict-card result-card"><span class="dc-num result-num">V3</span><strong>Conductas Indebidas</strong><p>Infracciones registradas por mes / 100.000 hab. Variable síntoma: sube cuando la impunidad supera los controles. Base 2024 = 100.</p><em>Casos/mes · Variable síntoma</em></div>
+            <div class="dict-card result-card"><span class="dc-num result-num">V8</span><strong>Cumplimiento de Normas</strong><p>% de la población que cumple normas sin presión externa. Correlato directo de cultura ciudadana consolidada.</p><em>% de cumplimiento · Variable resultado</em></div>
+        </div>
+    </div>
+</div>
+
+<div class="footer-bar">
+    Modelo de Dinámica Sistémica · Problemática de Convivencia – Santa Marta, Magdalena · Los valores son índices relativos para análisis de escenarios, no pronósticos absolutos. <span style="float:right">v1.0</span>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
